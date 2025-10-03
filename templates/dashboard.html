@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- ===== Top Navbar ===== -->
+<nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm rounded mb-4">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold" href="#">🏦 MyBank</a>
+    <div class="d-flex align-items-center">
+     <!----<img src="{{ url_for('static', filename='profile.png') }}" alt="Profile" class="rounded-circle me-2" width="40" height="40">-->
+      <span class="fw-semibold me-3"></span>
+      <a href="{{ url_for('logout') }}" class="btn btn-outline-danger btn-sm">Logout</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== Dashboard Header ===== -->
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="fw-bold">Dashboard</h2>
+    <a href="{{ url_for('new_account') }}" class="btn btn-success btn-lg">➕ Create Account</a>
+</div>
+
+<!-- ===== Accounts Table ===== -->
+<div class="table-responsive shadow-sm rounded">
+    <table class="table table-hover align-middle">
+        <thead class="table-primary">
+            <tr>
+                <th>#</th>
+                <th>Account Name</th>
+                <th>Account Number</th>
+                <th>Account type</th>
+                <th>Balance (₹)</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% if accounts %}
+                {% for acc in accounts %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ acc['acc_name'] }}</td>
+                    <td>{{ acc['acc_number'] }}</td>
+                    <td>{{ acc['acc_type']}}</td>
+                    <td class="{{ 'text-success' if acc['balance']>1000 else 'text-warning' }}">{{ acc['balance'] }}</td>
+                    <td>
+                        <a href="{{ url_for('deposit', acc_id=acc['id']) }}" class="btn btn-primary btn-sm">
+                            <i class="bi bi-cash-stack"></i> Deposit
+                        </a>
+                        <a href="{{ url_for('withdraw', acc_id=acc['id']) }}" class="btn btn-warning btn-sm text-white">
+                            <i class="bi bi-wallet2"></i> Withdraw
+                        </a>
+                        
+                        <a href="{{ url_for('delete_account', acc_id=acc['id']) }}" class="btn btn-danger btn-sm">
+                            <i class="bi bi-trash"></i> Delete
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            {% else %}
+                <tr>
+                    <td colspan="5" class="text-center text-muted">No accounts yet. Create one to start banking!</td>
+                </tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+
+<!-- ===== Quick Links ===== -->
+<div class="mt-4">
+    <h5 class="fw-semibold mb-2">Quick Links</h5>
+    <div class="d-flex gap-3 flex-wrap">
+        <a href="{{ url_for('transactions') }}" class="btn btn-outline-primary btn-lg">📄 Transactions</a>
+        <a href="{{ url_for('transfer') }}" class="btn btn-outline-primary btn-lg">📄 Transfer</a>
+        <a href="{{ url_for('loan') }}" class="btn btn-outline-success btn-lg">💰 Apply Loan</a>
+        <a href="{{ url_for('about') }}" class="btn btn-outline-secondary btn-lg">ℹ️ About</a>
+        <a href="{{ url_for('help_page') }}" class="btn btn-outline-info btn-lg">❓ Help</a>
+    </div>
+</div>
+
+{% endblock %}

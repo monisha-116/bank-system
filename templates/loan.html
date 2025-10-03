@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Loan Services{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <h2 class="mb-4 text-center text-primary fw-bold">💰 Loan Services</h2>
+    
+    <!-- Loan Application Form -->
+    <div class="card shadow-lg border-0 mb-5">
+        <div class="card-body">
+            <h5 class="card-title text-success fw-bold">Apply for a Loan</h5>
+            <form method="POST" action="{{ url_for('loan') }}">
+                <div class="mb-3">
+                    <label for="loan_amount" class="form-label fw-semibold">Loan Amount</label>
+                    <input type="number" class="form-control" id="loan_amount" name="loan_amount" required placeholder="Enter amount">
+                </div>
+                <div class="mb-3">
+                    <label for="loan_type" class="form-label fw-semibold">Loan Type</label>
+                    <select class="form-select" id="loan_type" name="loan_type" required>
+                        <option value="">-- Select Loan Type --</option>
+                        <option value="Personal">Personal Loan</option>
+                        <option value="Home">Home Loan</option>
+                        <option value="Education">Education Loan</option>
+                        <option value="Vehicle">Vehicle Loan</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-success w-100 fw-bold">
+                    Submit Loan Request
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Loan History -->
+    <div class="card shadow border-0">
+        <div class="card-body">
+            <h5 class="card-title text-primary fw-bold">📜 Loan History</h5>
+            {% if loans %}
+            <table class="table table-hover table-bordered mt-3">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Loan ID</th>
+                        <th>Type</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for loan in loans %}
+                    <tr>
+                        <td>{{ loan.id }}</td>
+                        <td>{{ loan.loan_type }}</td>
+                        <td>₹{{ loan.amount }}</td>
+                        <td>
+                            {% if loan.status == "Approved" %}
+                                <span class="badge bg-success">Approved</span>
+                            {% elif loan.status == "Pending" %}
+                                <span class="badge bg-warning text-dark">Pending</span>
+                            {% else %}
+                                <span class="badge bg-danger">Rejected</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ loan.date }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <p class="text-muted">No loan history available.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
